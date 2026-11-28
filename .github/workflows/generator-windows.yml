@@ -590,6 +590,21 @@ jobs:
             Write-Host "Error: printer-adapter folder not found in repository."
           }
 
+      - name: Check out GO Bağlan visual assets
+        if: env.appname == 'GOBaglan' || env.appname == 'GO Baglan' || env.appname == 'GO-Baglan' || env.appname == 'GOBağlan' || env.appname == 'GO Bağlan' || env.appname == 'GO-Bağlan'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: go-brand-source
+          sparse-checkout: go-baglan
+          persist-credentials: false
+
+      - name: Apply GO Bağlan desktop identity
+        if: env.appname == 'GOBaglan' || env.appname == 'GO Baglan' || env.appname == 'GO-Baglan' || env.appname == 'GOBağlan' || env.appname == 'GO Bağlan' || env.appname == 'GO-Bağlan'
+        shell: bash
+        run: python3 go-brand-source/go-baglan/desktop/apply_brand.py windows
+
       - name: Build rustdesk
         run: |
           # Windows: build RustDesk
