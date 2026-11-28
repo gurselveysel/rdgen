@@ -1,6 +1,9 @@
 name: GO Baglan arayuz kontrolu
-run-name: GO Baglan arayuz kontrolu (${{ inputs.version }})
+run-name: GO Baglan arayuz kontrolu (${{ inputs.version || '1.5.3' }})
 on:
+  push:
+    branches: ['design/go-baglan-uzemgo']
+    paths: ['go-baglan/desktop/**', '.github/workflows/go-baglan-dart-check.yml']
   workflow_dispatch:
     inputs:
       version:
@@ -13,7 +16,7 @@ jobs:
   generate-bridge:
     uses: ./.github/workflows/bridge.yml
     with:
-      version: ${{ inputs.version }}
+      version: ${{ inputs.version || '1.5.3' }}
 
   analyze:
     needs: generate-bridge
@@ -34,7 +37,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: rustdesk/rustdesk
-          ref: refs/tags/${{ inputs.version }}
+          ref: refs/tags/${{ inputs.version || '1.5.3' }}
           path: rustdesk
           submodules: recursive
 
