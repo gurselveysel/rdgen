@@ -57,6 +57,8 @@ jobs:
 
   build-for-macos:
     name: ${{ matrix.job.target }}
+    permissions:
+      contents: write
     runs-on: ${{ matrix.job.os }}
     needs: [generate-bridge, setup]
     strategy:
@@ -787,6 +789,14 @@ jobs:
             echo "No DMG file found matching the pattern"
             exit 1
           fi
+
+      - name: Publish GO Baglan release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: go-baglan-macos-${{ github.run_number }}
+          name: GO Baglan go-baglan-macos ${{ github.run_number }}
+          files: |
+            ${{ github.workspace }}/*.dmg
 
       - name: send file to rdgen server
         if: ${{ env.rdgen == 'true' }}

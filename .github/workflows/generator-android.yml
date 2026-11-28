@@ -59,6 +59,8 @@ jobs:
   build-rustdesk-android:
     needs: [generate-bridge-linux, setup]
     name: build rustdesk android apk ${{ matrix.job.target }}
+    permissions:
+      contents: write
     runs-on: ${{ matrix.job.os }}
     strategy:
       fail-fast: false
@@ -845,6 +847,14 @@ jobs:
             echo "No signing key configured, keeping debug-signed APK: $plain"
           fi
           ls -l ./signed-apk/
+
+      - name: Publish GO Baglan release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: go-baglan-android-${{ github.run_number }}
+          name: GO Baglan go-baglan-android ${{ github.run_number }}
+          files: |
+            ./signed-apk/*.apk
 
       - name: send file to rdgen server
         if: ${{ env.rdgen == 'true' }}
