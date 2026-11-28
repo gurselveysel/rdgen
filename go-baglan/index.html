@@ -4,43 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Windows, macOS ve Android için GO Bağlan’ı indirin ve UzemGO destek ekibine bağlanın.">
   <title>GO Bağlan | UzemGO Uzaktan Destek</title>
-  <meta name="description" content="GO Bağlan ile UzemGO destek ekibinden uzaktan yardım alın. Windows uygulamasını indirin ve destek oturumuna katılın.">
   <link rel="icon" href="assets/go-baglan.ico" sizes="any">
   <link rel="stylesheet" href="baglan.css">
 </head>
 <body>
-  <a class="skip" href="#icerik">İçeriğe geç</a>
-  <header class="bar wrap">
+  <a class="skip" href="#indirmeler">İndirmelere geç</a>
+  <header class="wrap bar">
     <a href="https://www.uzemgo.com/" aria-label="UzemGO ana sayfası"><img class="parent-logo" src="assets/uzemgo-logo.png" width="600" height="190" alt="UzemGO — Yeni Nesil Dijital Eğitim"></a>
-    <a class="nav-link" href="#adimlar">Nasıl bağlanırım? <span aria-hidden="true">↘</span></a>
+    <nav aria-label="Sayfada gezinme"><a href="#indirmeler">İndirmeler</a><a class="step-link" href="#adimlar">Bağlantı adımları</a></nav>
   </header>
-  <main id="icerik">
-    <section class="hero" aria-labelledby="ana-baslik">
-      <div class="hero-grid wrap">
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
         <div class="intro">
-          <img class="lockup" src="assets/go-baglan-baslik.png" width="465" height="125" alt="GO Bağlan">
-          <h1 id="ana-baslik">Uzaktan<br><em>destek alın.</em></h1>
-          <p>UzemGO destek ekibi, cihazınızda size yardımcı olsun.</p>
-          <div class="actions"><a class="download" href="https://godestek.uzemgo.com/baglan/GO-Baglan.exe"><span class="win" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Windows için indir<span class="arrow" aria-hidden="true">↓</span></a>
-          <a class="secondary" href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-1/GO-Baglan.msi">MSI paketini indir</a></div>
+          <img class="product-logo" src="assets/go-baglan-baslik.png" width="315" height="82" alt="GO Bağlan">
+          <h1 id="ana-baslik">Cihazınıza uygun<br>sürümü indirin.</h1>
+          <p>UzemGO destek ekibiyle cihazınız üzerinden bağlantı kurun.</p>
         </div>
-        <picture class="visual">
-          <source media="(max-width:700px)" srcset="assets/cihazlar-mobil.png" width="887" height="404">
-          <img class="illustration" src="assets/cihazlar-web.png" fetchpriority="high" width="883" height="611" alt="">
+        <picture>
+          <source media="(max-width:700px)" srcset="assets/cihazlar-mobil.png" width="412" height="356">
+          <img class="hero-art" src="assets/cihazlar-web.png" width="858" height="438" fetchpriority="high" alt="">
         </picture>
       </div>
     </section>
-    <section id="adimlar" class="steps wrap" aria-labelledby="adim-baslik">
-      <h2 id="adim-baslik">Nasıl bağlanırım?</h2>
-      <ol>
-        <li><div><h3>Uygulamayı açın</h3><p>Windows için GO Bağlan’ı indirin. Destek almak için dosyayı açmanız yeterli.</p></div></li>
-        <li><div><h3>Kimliğinizi paylaşın</h3><p>Ekrandaki cihaz kimliğinizi, görüştüğünüz UzemGO destek görevlisine iletin.</p></div></li>
-        <li><div><h3>Bağlantıyı kabul edin</h3><p>Tek kullanımlık parolayı yalnızca destek görevlisiyle paylaşın. Beklediğiniz istek geldiğinde “Kabul et”e tıklayın.</p></div></li>
-      </ol>
-      <p class="end-session">Oturumu bitirmek istediğinizde GO Bağlan’ı kapatabilirsiniz.</p>
+    <section class="downloads" id="indirmeler" aria-label="Platforma göre indirme seçenekleri">
+      <div class="wrap platform-grid">
+        <article>
+          <h2><img src="assets/platform-windows.png" width="76" height="77" alt="">Windows</h2>
+          <div class="actions"><a class="primary" href="https://godestek.uzemgo.com/baglan/GO-Baglan.exe" aria-label="Windows için EXE indir">EXE indir</a><a href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-1/GO-Baglan.msi" aria-label="Windows için MSI indir">MSI indir</a></div>
+        </article>
+        <article>
+          <h2><img src="assets/platform-macos.png" width="74" height="81" alt="">macOS</h2>
+          <div class="actions"><a class="primary" href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-macos-1/GO-Baglan-aarch64.dmg" aria-label="Apple Silicon Mac için DMG indir">Apple Silicon</a><a href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-macos-1/GO-Baglan-x86_64.dmg" aria-label="Intel Mac için DMG indir">Intel</a></div>
+        </article>
+        <article>
+          <h2><img src="assets/platform-android.png" width="91" height="73" alt="">Android</h2>
+          <div class="actions"><a class="primary" href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-android-1/GO-Baglan-aarch64.apk" aria-label="Android ARM64 için APK indir">64 bit APK</a><details>
+            <summary>Diğer APK’lar</summary>
+            <div class="variants"><a href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-android-1/GO-Baglan-armv7.apk">ARMv7 · 32 bit APK</a><a href="https://github.com/gurselveysel/rdgen/releases/download/go-baglan-android-1/GO-Baglan-x86_64.apk">x86_64 APK</a></div>
+          </details></div>
+        </article>
+      </div>
     </section>
+    <section class="wrap steps" id="adimlar">
+      <h2>Bağlantı adımları</h2>
+      <ol><li>Uygulamayı açın</li><li>Cihaz kimliğinizi paylaşın</li><li>Bağlantıyı kabul edin</li></ol>
+    </section>
+    <p class="wrap note">Tek kullanımlık parolayı yalnızca görüştüğünüz UzemGO destek görevlisiyle paylaşın. Oturumu bitirmek için uygulamayı kapatabilirsiniz.</p>
   </main>
-  <footer class="wrap"><span>© Gürsel Online Eğitim ve Bilgi Teknolojileri A.Ş.</span><a href="https://www.uzemgo.com/">uzemgo.com <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap"><span>Gürsel Online Eğitim ve Bilgi Teknolojileri A.Ş.</span><a href="https://www.uzemgo.com/">uzemgo.com</a></footer>
 </body>
 </html>

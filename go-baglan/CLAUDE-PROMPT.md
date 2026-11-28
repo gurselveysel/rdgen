@@ -1,63 +1,49 @@
-# GO Bağlan | Claude için uygulama promptu
+# GO Bağlan · Claude için uygulama promptu
 
-Bu metni ve yanındaki dosyaları birlikte kullan. UzemGO’nun uzaktan destek ürünü GO Bağlan için indirme sayfasını ve masaüstü istemcisinin ilk ekranını kurumsal kimliğe uygun hale getir. Sonuç, destek görevlisi telefondayken bilgisayarında doğru işlemi ilk bakışta bulabilen bir veli, öğrenci veya personel için çalışmalı.
+GO Bağlan’ın web indirme sayfasını ve Windows, macOS ve Android uygulama yüzeylerini aşağıdaki beş ChatGPT Image tasarımını esas alarak uygula. Uygulamayı uzaktan destek alan bir veli ya da personel ve bağlantıyı başlatan destek görevlisi kullanacak. İlk grup kendi kimliğini, ikinci grup karşı cihazın kimliğinin girileceği alanı ilk bakışta bulabilmeli.
 
-## 1 · Kaynakları doğrula
+## Birincil görsel kaynaklar
 
-Görsel kararları aşağıdaki üç tam ekran ImageGen tasarımından al. PNG dosyaları üretildikleri çözünürlükte teslim edilmiştir. Genel bakışta ve dar ekranda denetim için ilkin bu görselleri aç.
+| Yüzey | Tam ekran kompozisyonu | Uygulama ilkesi |
+| --- | --- | --- |
+| Masaüstü web | [Masaüstü indirme sayfası](tasarim/web-masaustu.png) | Üç platform yan yana. Her birinin indirme seçenekleri aynı önem ve boyutta. |
+| Mobil web | [Mobil indirme sayfası](tasarim/web-mobil.png) | Üç platform alt alta. Her bağlantı dokunmaya elverişli. |
+| Windows | [Windows uygulaması](tasarim/windows-uygulama.png) | Windows pencere kontrolleri, cihaz bilgileri, bağlantı alanı ve oturum geçmişi. |
+| macOS | [macOS uygulaması](tasarim/macos-uygulama.png) | macOS pencere kontrolleri, “Bu Mac” ve yerel klavye davranışları. |
+| Android | [Android uygulaması](tasarim/android-uygulama.png) | Dikey yerleşim, dokunma alanları, geri hareketi ve ekran klavyesine uygun form. |
 
-| Uygulama yüzeyi | Tam ekran kaynak |
-| --- | --- |
-| Masaüstü tarayıcı, 1536 × 1024 | [İndirme sayfası](tasarim/web-masaustu.png) |
-| Telefon tarayıcısı, 887 × 1774 | [Mobil indirme sayfası](tasarim/web-mobil.png) |
-| Windows istemcisi, 1536 × 1024 | [Masaüstü uygulaması](tasarim/windows-uygulama.png) |
+Bu PNG’ler tam tasarım referansıdır. Paketteki HTML, CSS ve Flutter kaynakları web indirmelerinin ve istemci marka bileşenlerinin çalışan örnekleridir. Uygulama ekranlarındaki yeni panel yerleşimleri hedef tasarımı gösterir. Üretim sistemine taşırken gerçek giriş, düğme, bağlantı, klavye odağı ve durum bileşenlerini kullan.
 
-- Web adresi https://godestek.uzemgo.com/baglan/ . Mevcut sayfayı masaüstü ve dar mobil genişlikte aç. Sunucunun hangi uygulama veya statik dizinden bu yolu sunduğunu doğrula. Alan adındaki yönetim paneli ile indirme sayfasının ayrı sorumlulukları olabileceğini dikkate al.
-- Chrome’da incelenen canlı sayfada ana düğme https://godestek.uzemgo.com/baglan/GO-Baglan.exe adresine gidiyor. Bu kalıcı adresi birincil indirme hedefi olarak koru. Görülen sayfada Windows taşınabilir sürümü, kimliği paylaşma, “Kabul et” ile oturumu açma ve uygulamayı kapatarak bitirme açıklamaları bulunuyor. MSI bağlantısı GitHub’daki mevcut sürüm varlığından geliyor.
-- Masaüstü üretim deposu https://github.com/gurselveysel/rdgen . Windows ve macOS üretim akışları RustDesk kaynaklarını çalışma sırasında ayrı bir checkout ile alır. Bu paketteki masaüstü uyarlaması bu adımı dikkate alır.
-- Mevcut tüm indirme hedeflerini, platform ve mimari etiketlerini, doğrudan dosya indirmelerini ve varsa uygulamayı açan bağlantıları kaydet. Yayımlanmış Windows paketlerinin referans adresleri örnek sayfada bulunur. Dağıtım sırasında çalışan güncel hedefleri esas al. Canlıda sunulan macOS, Android ve diğer seçenekleri koru. Bir platform dosyası doğrulanmışsa onu göster.
-- Canlı sayfanın kaynağı farklı bir depoda veya barındırma panelindeyse doğruladığın yerde düzenle. Bu paketteki `index.html` ile `baglan.css` bağımsız açılabilen bir uygulama örneğidir. Yönetim panelinin giriş ekranı ve /baglan/ yolunun yönlendirmeleri kendi işlevlerini sürdürmeli.
+## Marka ve yerleşim
 
-## 2 · Marka varlıkları ve karakteri
+Kırmızı GO imzası ve tam UzemGO logosunun çevresinde kesintisiz beyaz yüzey bulunmalı. Web başlığında özgün saydam UzemGO dosyasını kullan. Ürün başlığında, tam ekran ImageGen tasarımından alınmış tek parça GO Bağlan görselini oranını koruyarak yerleştir. Uygulama başlığını sistem tercihi değiştiğinde de beyaz tut. Ana metin koyu füme, eylemler UzemGO mavisi #0056D2, cihaz bilgileri açık buz mavisi olabilir. Kırmızı #CD2227, marka imzası ve uzak imlecin vurgusudur.
 
-| Dosya | Kullanım |
-| --- | --- |
-| assets/uzemgo-logo.png | UzemGO’nun orijinal, sloganlı, saydam ana marka logosu. Açık zemindeki web başlığı. |
-| assets/go-imza.png | Tek başına kullanılan kurumsal kırmızı GO simgesinin özgün kaynağı. |
-| assets/go-baglan-baslik.png | Tam sayfa tasarımından alınmış tek parça ürün başlığı. Web ve masaüstünde erişilebilir adı “GO Bağlan”. |
-| assets/go-baglan.ico | 16–256 piksel aralığında 10 çözünürlük taşıyan uygulama simgesi ve favicon. |
-| assets/go-tray.ico | Windows bildirim alanı için tek çözünürlüklü 32 piksel sürüm. |
-| assets/destek-izometrik.png | ChatGPT Image ile hazırlanmış 1536 × 1024, saydam kaynak illüstrasyon. Teslim ZIP’inde. |
-| assets/cihazlar-web.png ve assets/cihazlar-mobil.png | İlgili tam sayfa tasarımından alınmış web illüstrasyonları. |
-| assets/cihazlar-uygulama.png ve assets/destek-kucuk.png | Açık temada tam uygulama tasarımından alınan illüstrasyon, koyu temada saydam sürüm. |
+Üç platformu temsil eden yarı saydam pencereleri masaüstünde giriş metninin yanında, telefonda indirme seçeneklerine yer bırakacak ölçekte kullan. Tam kompozisyonları ChatGPT Image ile üret. PIL ile harf ya da logo yerleştirme. Beş üretimin metinleri [üretim promptları dosyasında](tasarim/URETIM-PROMPTLARI.md) yer alıyor.
 
-Ana marka görselindeki baskın renkler UzemGO mavisi #0056D2 ve GO kırmızısı #CD2227. Birincil eylem ve klavye odağı mavi, metin koyu lacivert, geniş zeminler beyaz veya çok açık mavi olsun. GO imzasının biçimini ve renk geçişini özgün dosyadan koru. Görsel oranları sabit kalsın. Markadaki sloganı dosyanın içinden kullan. Arayüz metinleri HTML veya Flutter bileşeni olarak çizilsin. Ana ekranda tek baskın eylem yer alsın. İzometrik yaklaşımı illüstrasyona uygula. Kimlik ve parola alanları sade ve yüksek kontrastlı olsun.
+## Web indirmeleri
 
-## 3 · Web düzeni
+Örnek giriş dosyası `index.html`, stil dosyası `baglan.css`. Platform seçimi JavaScript kapalıyken de kullanılabilmeli. Masaüstünde ve telefonda Windows, macOS ve Android’i birlikte göster. Android’de “Diğer APK’lar” yerel bir açılır bileşen olsun ve klavyeyle kullanılsın. Dosyaların kaynakları:
 
-Üstte UzemGO marka imzası ve “Nasıl bağlanırım?” bağlantısı yer alsın. Giriş bölümünde kırmızı GO imzası ile “Bağlan”, “Uzaktan destek alın.” başlığı, iki cümleyi geçmeyen açıklama ve görünür bir platform indirme düğmesi kullan. İzometrik masaüstü–dizüstü görselini geniş ekranda sağa, telefonda birincil düğmenin altına yerleştir. Kullanıcı mevcut diğer platformları da kolayca bulabilsin.
+| Platform | Kullanıcıya sunulan dosyalar | Doğrulama kaynağı |
+| --- | --- | --- |
+| Windows | Taşınabilir EXE ve kurulum için MSI. Birincil düğme mevcut UzemGO EXE adresini kullanır. | [Mevcut indirme adresi](https://godestek.uzemgo.com/baglan/GO-Baglan.exe) · [Windows sürümü](https://github.com/gurselveysel/rdgen/releases/tag/go-baglan-1) |
+| macOS | Apple Silicon için aarch64 DMG, Intel Mac için x86_64 DMG. | [macOS sürümü](https://github.com/gurselveysel/rdgen/releases/tag/go-baglan-macos-1) |
+| Android | ARM64 APK birincil, ARMv7 ve x86_64 APK diğer seçenekler. | [Android sürümü](https://github.com/gurselveysel/rdgen/releases/tag/go-baglan-android-1) |
 
-Görev adımları “Uygulamayı açın”, “Kimliğinizi paylaşın” ve “Oturuma katılın” şeklinde ilerlesin. Arayüzde hitap “siz” olsun. Mümkün olan yerlerde “ID” yerine “cihaz kimliği” kullan. Destek bekleyen kullanıcıdan web formunda parola isteme. Örnek sayfanın temel işlevleri JavaScript kapalıyken de çalışır. Bu özelliği koru.
+Yeni paket yayımlandığında mimari ve dosya uzantısı eşleşmesine göre ilgili bağlantıyı güncelle. Ürün sayfasının mevcut yolu [godestek.uzemgo.com/baglan/](https://godestek.uzemgo.com/baglan/). Bu yolu sunan uygulama veya statik dizini yayın öncesi doğrula. GO Destek yönetim panelinin giriş ve yönlendirme davranışlarını koru.
 
-## 4 · Masaüstü istemcisi
+## İstemci davranışları
 
-- Yan panelde tam ekran referansındaki tek parça GO Bağlan başlığını kullan. Yüksek ekran ölçeklerinde oranı ve okunurluğu koru. Kimlik ve parola alanlarını gerçek uygulama durumuna bağla.
-- Üst başlık “Bu cihaz”, hedef alanının ipucu “Karşı cihazın kimliği”, birincil bağlantı düğmesi “Bağlan” olsun. Kimlik ve tek kullanımlık parola ayrı işlevler olarak tanınsın. Kopyalama, parola yenileme ve seçenek menülerini mevcut işleyicilerine bağlı tut.
-- Son bağlantılar sekmesi boşken üzgün yüz yerine küçük izometrik çizimi ve “Henüz bağlantı yok. Bağlandığınız cihazlar burada görünür.” metnini göster. Alan daraldığında çizimi gizleyip metni koru. Cihaz kaydı varken mevcut kayıt listesini göster.
-- Kurulum uyarısında hangi Windows işleminin kurulum gerektirebileceğini yalın dille açıkla. Kur düğmesi mevcut kurulum işlemini başlatsın.
-- Bu paketin desktop/apply_brand.py ve desktop/go_baglan_brand.dart dosyaları ile iki generator iş akışındaki GO Bağlan adımlarını incele. Görsel değişiklikleri yalnız GO Bağlan adına sahip masaüstü üretimlerine uygula. Güncellenmiş kod zaten mevcutsa ikinci kez ekleme. Farklı bir RustDesk sürümünde kaynak eşleşmesi değişmişse ilgili bileşeni o sürümde bul ve derlemede doğrula.
-- Oturum onayı, tek kullanımlık parola, sunucu/relay yapılandırması ve mevcut erişim izinleri kendi işleyişini sürdürsün. Ekran görüntüsü, örnek veri, hata mesajı ve günlüklerde gerçek cihaz kimliği veya parola kullanma.
+Masaüstünde “Bu cihaz” ve “Bir cihaza bağlan” alanlarını aynı çalışma satırında, dar ekranda alt alta sun. “Bu Mac” metni macOS yüzeyine aittir. Cihaz kimliğini kopyalama ve tek kullanımlık parolayı yenileme eylemlerini uygun satırın sonuna yerleştir. Gerçek kimlik, parola görünürlüğü, geçici parola, kullanıcı onayı ve gerçek bağlantı durumu mevcut istemciden gelsin. Görsel referanstaki tire ve noktalar örnek verilerdir.
 
-## 5 · Tam sayfa görsellerinin üretimi
+Yeni oturumda bağlantı geçmişi boşken kısa bir açıklama göster. Gerçek cihaz kaydı varsa listeyi yükle. Kurulum, izin isteme, giriş, hata ve oturum sonlandırma davranışlarını ilgili işletim sistemiyle uyumlu tut. Android’de klavye açıldığında “Bağlan” eylemi erişilebilir kalmalı. Kurulu sürümün ek sekme ve ayarlarına erişimi koru.
 
-Her yüzeyi ChatGPT Image ile kendi en-boy oranında, tek seferde tam ekran olarak üret. Masthead veya pencere çubuğu, GO Bağlan başlığı, gezinme, form alanları, düğmeler, izometrik sahne ve alt bölüm aynı kompozisyonda yer almalı. Özgün UzemGO ve GO dosyalarını referans olarak ver. Ekran üzerinde görünen Türkçe metinleri üretim promptuna tam olarak yaz. Masaüstünde cihazlar sağda, telefonda indirme eyleminin altında yer alsın. Windows ekranında örnek kimliği tirelerle, örnek parolayı noktalarla göster. Üretimde kullanılan üç metnin tamamı [burada](tasarim/URETIM-PROMPTLARI.md).
+Masaüstü üretim deposu [gurselveysel/rdgen](https://github.com/gurselveysel/rdgen). Windows ve macOS akışları derleme sırasında RustDesk kaynağını ayrıca alır. Paket içindeki `desktop/apply_brand.py` ile `desktop/go_baglan_brand.dart` marka başlığını, boş durum görselini ve ilgili yerelleştirmeyi uygular. Android’in tam ekran görselini mobil istemci uyarlamasında referans al.
 
-Yayına hazırlarken başlıktaki harf biçimleri ImageGen dosyasından gelsin. Erişilebilir HTML ve Flutter bileşenleri gerçek tıklama, klavye odağı, kimlik girişi ve durum güncellemelerini yönetsin. Referanstaki iki görünen sekmeye ek olarak kurulu istemcinin desteklediği diğer sekme ve seçeneklere de erişim sağla.
+## Kabul ve teslim
 
-## 6 · Kabul ve teslim
-
-1. 360, 390, 768 ve 1440 pikselde web düzenini, klavyeyle gezinmeyi ve görünür odağı kontrol et. Düğme metni ve üst başlık taşmamalı. İndirme adımlarına giden bağlantıyı dene.
-2. Windows’ta %100, %150 ve %200 ölçeklerde pencere simgesi, görev çubuğu, yan panel, boş ve dolu son bağlantılar listesini kontrol et. macOS’ta açık/koyu görünümü, Dock ve Retina simgesini kontrol et.
-3. Var olan testleri çalıştır. Örnek EXE veya MSI dosyalarının gerçekten indirme hedefine ulaştığını doğrula. Windows ve macOS paketlerini kendi üretim ortamlarında derle. Yayıma alınacak her platformda paket adı, mimari ve indirme bağlantısını kontrol et.
-4. Ayrı bir dalda okunabilir değişiklikler ve bir PR hazırla. Sürümün dağıtım hedefi doğrulandığında mevcut yayın sürecini kullan. Teslimde PR adresini, test edilen gerçek sürümleri, yayımlanmış URL’yi ve varsa doğrulanamayan adımı belirt. Yayıma çıkmış sonuç ile önizlemeyi açıkça adlandır.
+1. 360, 390, 768 ve 1440 piksel genişlikte marka zeminini, bağlantı sıralamasını, taşmayı ve klavye odağını kontrol et.
+2. Yedi indirme seçeneğini gerçek dosya adı ve mimarisiyle eşleştir. Ekran okuyucuda her hedef ayırt edilebilsin.
+3. Windows ve macOS’ta yüksek DPI, açık/koyu sistem tercihi, boş/dolu geçmiş ve pencere daraltmayı dene. Android’de portre görünümü, klavye ve geri hareketini kontrol et.
+4. Kaynak testlerini çalıştır. Yeni sürümü hedef sistemlerde derleyip açarak görsel kabul yap. Değişikliği ilgili PR’a ekle. Sonuçta tasarım referansı, doğrulanmış çalışma ve yayımlanmış sürüm durumunu ayrı ayrı bildir.
 

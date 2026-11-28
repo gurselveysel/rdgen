@@ -6,15 +6,14 @@ class GoBaglanHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 2),
-      child: Semantics(
-        header: true,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(5),
+    return ColoredBox(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+        child: Semantics(
+          header: true,
           child: Image.asset('assets/go-baglan-baslik.png',
-              width: 192, height: 52, fit: BoxFit.contain,
-              semanticLabel: 'GO Bağlan'),
+              width: 168, height: 44, fit: BoxFit.contain, semanticLabel: 'GO Bağlan'),
         ),
       ),
     );
@@ -33,12 +32,9 @@ class GoBaglanRecentEmpty extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (constraints.maxHeight >= 156) ...[
+              if (constraints.maxHeight >= 156 && Theme.of(context).brightness == Brightness.light) ...[
                 Image.asset(
-                  Theme.of(context).brightness == Brightness.dark
-                      ? 'assets/destek-kucuk.png'
-                      : 'assets/cihazlar-uygulama.png',
-                  width: 180, height: 103,
+                  'assets/cihazlar-uygulama.png', width: 145, height: 103,
                   fit: BoxFit.contain, excludeFromSemantics: true,
                 ),
                 const SizedBox(height: 10),

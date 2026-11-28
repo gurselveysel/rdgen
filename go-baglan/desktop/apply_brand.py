@@ -13,7 +13,7 @@ IMPORT = "import 'package:flutter_hbb/desktop/widgets/go_baglan_brand.dart';\n"
 COPY_TR = {
     "Your Desktop": "Bu cihaz",
     "desk_tip": "Destek almak için cihaz kimliğinizi UzemGO destek görevlisine iletin.",
-    "Control Remote Desktop": "Başka bir cihaza bağlan",
+    "Control Remote Desktop": "Bir cihaza bağlan",
     "Enter Remote ID": "Karşı cihazın kimliği",
     "empty_recent_tip": "Henüz bağlantı yok.\\nBağlandığınız cihazlar burada görünür.",
     "Recent sessions": "Son bağlantılar",
@@ -47,7 +47,10 @@ def install(root, platform):
           }
           return Center(""")
     lang_text = lang.read_text(encoding="utf-8")
-    for key, value in COPY_TR.items():
+    messages = dict(COPY_TR)
+    if platform == "macos":
+        messages["Your Desktop"] = "Bu Mac"
+    for key, value in messages.items():
         pattern = r'(\("' + re.escape(key) + r'",\s*)"(?:\\.|[^"\\])*"(\),)'
         lang_text, count = re.subn(pattern, lambda m: m[1] + json.dumps(value, ensure_ascii=False).replace("\\\\n", "\\n") + m[2], lang_text)
         if count != 1:
@@ -56,7 +59,6 @@ def install(root, platform):
     copies = {
         "go-baglan-baslik.png": ["flutter/assets/go-baglan-baslik.png"],
         "cihazlar-uygulama.png": ["flutter/assets/cihazlar-uygulama.png"],
-        "destek-kucuk.png": ["flutter/assets/destek-kucuk.png"],
         "go-48.png": ["flutter/assets/icon.png"],
         "go-256.png": ["res/icon.png"],
     }
