@@ -28,9 +28,10 @@ article img { width:clamp(30px,3.4vw,47px); height:42px; object-fit:contain; }
 .actions { margin-top:21px; display:flex; align-items:flex-start; flex-wrap:wrap; gap:8px; }
 .actions>a,.actions summary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 15px; background:white; color:var(--blue); border:1px solid #98b5dd; border-radius:6px; text-decoration:none; font-size:15px; font-weight:600; cursor:pointer; }
 .actions .primary { color:white; background:var(--blue); border-color:var(--blue); }
+.ic { flex-shrink:0; margin-right:9px; }
 .actions>a:hover,.actions summary:hover { background:#edf4ff; } .actions .primary:hover { background:#0048b0; }
 .actions summary { list-style:none; } .actions summary::-webkit-details-marker { display:none; }
-summary::after { content:"⌄"; margin-left:6px; } details[open] summary::after { content:"⌃"; }
+summary::after { content:""; } details[open] summary { background:#edf4ff; }
 .variants { display:grid; gap:2px; margin-top:8px; } .variants a { display:flex; align-items:center; min-height:44px; font-size:14px; }
 .steps { padding-block:clamp(24px,3vw,40px) 16px; display:flex; align-items:center; gap:clamp(20px,3vw,48px); }
 .steps h2 { font-size:clamp(24px,2.45vw,34px); letter-spacing:-.035em; }
@@ -41,13 +42,14 @@ li::before { content:counter(step); display:grid; place-items:center; width:28px
 .note { padding-bottom:22px; } footer { padding-block:7px; border-top:1px solid var(--line); }
 @media(max-width:900px) { .steps { align-items:flex-start; flex-direction:column; } ol { width:100%; } }
 @media(max-width:700px) {
- .bar { min-height:66px; } .step-link { display:none; }
+ .bar { min-height:66px; } .bar .step-link { display:none; }
  .hero-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; padding-block:24px; }
  .product-logo { width:min(142px,82%); } h1 { font-size:clamp(27px,6.3vw,42px); margin-block:12px 8px; }
  .intro p { font-size:15px; line-height:1.4; }
  .platform-grid { grid-template-columns:1fr; gap:12px; padding-block:16px; }
  article,article:first-child,article:last-child { border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
  article h2 { font-size:25px; } .actions { margin-top:12px; } .actions>a,.actions details { flex:1; } .actions summary { width:100%; }
+ .actions>a,.actions summary { padding:0 10px; white-space:nowrap; } .ic { margin-right:7px; }
  .steps { gap:10px; } ol { flex-direction:column; gap:0; } li { padding:10px 0; } li+li { border-top:1px solid var(--line); }
  footer { align-items:flex-start; } footer a { white-space:nowrap; }
 }
