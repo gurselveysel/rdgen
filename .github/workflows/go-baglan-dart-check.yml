@@ -1,0 +1,70 @@
+name: GO Baglan arayuz kontrolu
+run-name: GO Baglan arayuz kontrolu (${{ inputs.version }})
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'RustDesk surumu'
+        required: true
+        default: '1.5.3'
+        type: string
+
+jobs:
+  generate-bridge:
+    uses: ./.github/workflows/bridge.yml
+    with:
+      version: ${{ inputs.version }}
+
+  analyze:
+    needs: generate-bridge
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows, macos, android]
+    steps:
+      - name: GO Baglan kaynaklari
+        uses: actions/checkout@v4
+        with:
+          path: go-brand-source
+          sparse-checkout: go-baglan
+          persist-credentials: false
+
+      - name: RustDesk kaynagi
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk/rustdesk
+          ref: refs/tags/${{ inputs.version }}
+          path: rustdesk
+          submodules: recursive
+
+      - name: Bridge dosyalari
+        uses: actions/download-artifact@v4
+        with:
+          name: bridge-artifact
+          path: rustdesk
+
+      - name: Yamalari uygula (iki kez, tekrar uygulanabilirlik)
+        run: |
+          python3 go-brand-source/go-baglan/desktop/apply_brand.py ${{ matrix.platform }} --source rustdesk
+          python3 go-brand-source/go-baglan/desktop/apply_brand.py ${{ matrix.platform }} --source rustdesk
+          cd rustdesk && git diff --stat
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+
+      - name: dart analyze
+        working-directory: rustdesk/flutter
+        run: |
+          flutter pub get
+          dart analyze --no-fatal-warnings \
+            lib/desktop/widgets/go_baglan_brand.dart \
+            lib/desktop/pages/desktop_home_page.dart \
+            lib/desktop/pages/connection_page.dart \
+            lib/mobile/pages/connection_page.dart \
+            lib/common/widgets/peers_view.dart | tee analyze.txt
+          echo "### ${{ matrix.platform }}" >> $GITHUB_STEP_SUMMARY
+          grep -E "^\s*error" analyze.txt >> $GITHUB_STEP_SUMMARY || echo "Hata yok" >> $GITHUB_STEP_SUMMARY
+          ! grep -qE "^\s*error" analyze.txt
