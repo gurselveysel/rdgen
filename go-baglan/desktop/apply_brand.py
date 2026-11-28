@@ -340,9 +340,14 @@ def install(root, platform):
 
 
 if __name__ == "__main__":
+    for stream in (__import__("sys").stdout, __import__("sys").stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("platform", choices=["windows", "macos", "android"])
     parser.add_argument("--source", type=Path, default=Path.cwd())
     args = parser.parse_args()
     install(args.source.resolve(), args.platform)
-    print(f"GO Bağlan arayüzü uygulandı: {args.platform}")
+    print(f"GO Baglan UI applied: {args.platform}")
