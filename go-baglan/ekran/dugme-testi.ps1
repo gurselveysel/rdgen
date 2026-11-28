@@ -64,53 +64,38 @@ Log ("Servis: " + ((Get-Service | Where-Object { $_.Name -match 'Bag|rustdesk' }
 $w = StartUi
 if (-not $w) { Shot "00-acilis"; exit 0 }
 Shot "00-acilis"
-$els = Elements $w
-Log "--- UIA ogeleri ($($els.Count)):"
-$els | ForEach-Object { Log ("  [{0}] '{1}' @({2},{3}) {4}x{5}" -f $_.Type, $_.Name, $_.X, $_.Y, $_.W, $_.H) }
+
 
 $testler = @(
-  @{ ad = '01-kimlik-kopyala';  desen = 'Kimli.i kopyala' },
-  @{ ad = '02-parola-yenile';   desen = 'Parolay. yenile' },
-  @{ ad = '03-parola-kopyala';  desen = 'Parolay. kopyala' },
-  @{ ad = '04-parola-degistir'; desen = 'Parolay. De.i.tir' },
-  @{ ad = '05-uc-nokta-menu';   desen = '^Ayarlar$'; ilk = $true },
-  @{ ad = '06-ray-ana-sayfa';   desen = '^Ana sayfa$' },
-  @{ ad = '07-ray-son-baglanti'; desen = '^Son ba.lant.lar$' },
-  @{ ad = '08-ray-favoriler';   desen = '^Favoriler$' },
-  @{ ad = '09-ray-ayarlar';     desen = '^Ayarlar$'; son = $true },
-  @{ ad = '10-uygulamayi-kur';  desen = 'Uygulamay. kur' },
-  @{ ad = '11-baglan';          desen = '^Ba.lan$'; id = $true },
-  @{ ad = '12-baglan-ok-menu';  desen = 'More|Daha|Di.er'; id = $true }
+  @{ ad = '01-kimlik-kopyala';   x = 554; y = 220 },
+  @{ ad = '02-parola-yenile';    x = 474; y = 279 },
+  @{ ad = '03-parola-kopyala';   x = 514; y = 279 },
+  @{ ad = '04-parola-degistir';  x = 554; y = 279 },
+  @{ ad = '05-uc-nokta-menu';    x = 559; y = 152 },
+  @{ ad = '06-ray-ana-sayfa';    x = 60;  y = 82 },
+  @{ ad = '07-ray-cihazlar';     x = 60;  y = 143 },
+  @{ ad = '08-ray-favoriler';    x = 60;  y = 206 },
+  @{ ad = '09-ray-ayarlar';      x = 60;  y = 688 },
+  @{ ad = '10-sekme-favoriler';  x = 177; y = 353 },
+  @{ ad = '11-uygulamayi-kur';   x = 945; y = 713 },
+  @{ ad = '12-baglan';           x = 794; y = 285; id = $true },
+  @{ ad = '13-baglan-ok-menu';   x = 984; y = 284; id = $true }
 )
 foreach ($t in $testler) {
   Log "--- $($t.ad)"
   $w = StartUi
   if (-not $w) { continue }
-  $once = Elements $w
-  $hedefler = @($once | Where-Object { $_.Name -match $t.desen })
-  if ($t.ilk) { $hedefler = @($hedefler | Sort-Object Y) }
-  if ($t.son) { $hedefler = @($hedefler | Sort-Object Y -Descending) }
-  $e = $hedefler | Select-Object -First 1
-  if (-not $e) { Log "  ! oge bulunamadi ($($t.desen))"; Shot "$($t.ad)-bulunamadi"; continue }
-  if ($t.id) {
-    $alan = $once | Where-Object { $_.Type -match 'Edit' } | Select-Object -First 1
-    if ($alan) { [W]::Click($alan.X, $alan.Y); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('123456789'); Start-Sleep 1 }
-    else { Log "  ! kimlik alani bulunamadi" }
-  }
+  if ($t.id) { [W]::Click(820, 227); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait('123456789'); Start-Sleep 1 }
   Set-Clipboard -Value 'BOS'
-  $pencereOnce = (UiWindows | Measure-Object).Count
-  Log ("  tiklama: '{0}' @({1},{2})" -f $e.Name, $e.X, $e.Y)
-  [W]::Click($e.X, $e.Y)
-  Start-Sleep 5
+  Shot "$($t.ad)-once"
+  [W]::Click($t.x, $t.y)
+  Start-Sleep 6
   Shot $t.ad
-  $sonra = Elements (UiWindows | Select-Object -First 1)
-  $pano = Get-Clipboard -Raw
-  Log "  pano: $pano"
+  Log "  pano: $(Get-Clipboard -Raw)"
   Log ("  pencereler: " + ((Get-Process | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object { "$($_.ProcessName)/$($_.MainWindowTitle)" }) -join ' | '))
-  $fark = Compare-Object ($once | ForEach-Object { $_.Name }) ($sonra | ForEach-Object { $_.Name }) | Select-Object -First 25
-  Log ("  degisen ogeler: " + (($fark | ForEach-Object { "$($_.SideIndicator)$($_.InputObject)" }) -join ' ; '))
   [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
   Start-Sleep 1
 }
+Log ("Kayit defteri: " + ((Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'Bag|rustdesk' -or (Get-ItemProperty $_.PSPath).DisplayName -match 'Bag' } | ForEach-Object { $q = Get-ItemProperty $_.PSPath; "$($_.PSChildName)=$($q.DisplayName) $($q.DisplayVersion) $($q.InstallLocation)" }) -join ' ; '))
 StopUi
 Log "=== bitti"
