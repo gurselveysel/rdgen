@@ -50,7 +50,12 @@ def with_import(text):
 
 def patch(path, pairs):
     text = path.read_text(encoding="utf-8")
-    for old, new in pairs:
+    for item in pairs:
+        old, new = item[0], item[1]
+        optional = len(item) > 2 and item[2]
+        if optional and old not in text:
+            # İş akışındaki tema adımı bu bölümü zaten değiştirmiş olabilir.
+            continue
         text = replace_once(text, old, new, path.name)
     path.write_text(with_import(text), encoding="utf-8")
 
@@ -106,6 +111,7 @@ DESKTOP_HOME = [
     (
         "                  Color.fromARGB(255, 226, 66, 188),\n                  Color.fromARGB(255, 244, 114, 124),",
         "                  Color(0xFF0056D2),\n                  Color(0xFF2F7BEA),",
+        True,
     ),
 ]
 
