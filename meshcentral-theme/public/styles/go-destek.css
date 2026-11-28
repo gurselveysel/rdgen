@@ -1,0 +1,177 @@
+/* GO Destek | UzemGO */
+#body {
+  --go-ink: #162842;
+  --go-blue: #0056d2;
+  --go-line: #d6dfed;
+  --go-tint: #edf4ff;
+  --go-font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+}
+#body:not(.night) { background-color: #f4f7fc; color: var(--go-ink); font-family: var(--go-font); }
+#body:not(.night) #masthead {
+  background: #fff;
+  background-color: #fff !important;
+  border-bottom: 1px solid var(--go-line);
+  box-sizing: border-box;
+  color: var(--go-ink);
+}
+#body:not(.night) #masthead .title {
+  box-sizing: border-box;
+  color: var(--go-ink);
+  padding: 0 0 0 16px;
+  line-height: 65px;
+  font: 650 clamp(19px, 2.2vw, 30px)/65px var(--go-font);
+  letter-spacing: -.035em;
+  text-shadow: none;
+}
+#body:not(.night) #masthead:not(:has(> div:first-child img)) .title:not(:empty) {
+  margin-left: 16px;
+  padding-left: 65px;
+  background: url("../images/go-destek/go-imza.png") left center / 46px auto no-repeat;
+}
+#body:not(.night) #masthead:has(> .title:empty):not(:has(> div:first-child:not(:empty))) {
+  background: #fff url("../images/go-destek/uzemgo-logo.png") 18px center / 128px auto no-repeat;
+}
+#body:not(.night) #masthead .title2 {
+  color: #435978;
+  font-family: var(--go-font);
+  text-shadow: none;
+}
+#body:not(.night) #masthead #logoutControl,
+#body:not(.night) #masthead #logoutControl :is(span, a) { color: #204269; text-shadow: none; }
+#body:not(.night) #masthead #idleTimeoutNotify { color: #a54205 !important; }
+#body:not(.night) #page_leftbar {
+  background: #fff;
+  border-right: 1px solid var(--go-line);
+  box-sizing: border-box;
+  color: var(--go-ink);
+  overflow-y: auto;
+}
+#body:not(.night) #page_leftbar .lbbutton {
+  background-color: #fff;
+  opacity: 1;
+  color: var(--go-ink);
+}
+#body:not(.night) #page_leftbar .lbbutton:hover { background-color: #f4f7fc; }
+#body:not(.night) #page_leftbar .lbbuttonsel2 {
+  background-color: var(--go-tint);
+  box-shadow: inset 3px 0 var(--go-blue);
+  color: #004da8;
+}
+@media (min-width: 1100px) {
+  #body.fullscreen:not(.night,.menu_stack,.fulldesk,.arg_hide,.login) #container {
+    grid-template-columns: 202px minmax(0,1fr);
+  }
+  #body.fullscreen:not(.night,.menu_stack,.fulldesk,.arg_hide,.login) #page_leftbar { width: 202px; }
+  #body.fullscreen:not(.night,.menu_stack,.fulldesk,.arg_hide,.login) #page_leftbar .lbbutton {
+    width: calc(100% - 16px); height: 44px; margin: 5px 8px; border-radius: 5px;
+  }
+  #body.fullscreen:not(.night,.menu_stack,.fulldesk,.arg_hide,.login) #page_leftbar .lbtg {
+    transform: scale(.42); transform-origin: 0 0; top: 9px; left: 12px;
+  }
+  #body.fullscreen:not(.night,.menu_stack,.fulldesk,.arg_hide,.login) #page_leftbar .lbbutton[title]::after {
+    content: attr(title);
+    display: block;
+    padding: 0 8px 0 48px;
+    font: 550 14px/44px var(--go-font);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    pointer-events: none;
+  }
+}
+#body:not(.night) #column_l :is(h1,h2) { color: var(--go-ink); font-family: var(--go-font); letter-spacing: -.025em; }
+#body:not(.night) #column_l a[href] { color: #0054b5; }
+#body:not(.night) #NoMeshesPanel {
+  border: 1px solid var(--go-line); border-radius: 12px;
+  margin-block: 12px; padding: clamp(14px, 2vw, 32px);
+  background: #fff;
+}
+#body:not(.night) #NoMeshesPanel::before {
+  content: ""; display: block; width: min(100%, 360px); height: clamp(110px,21vh,220px);
+  margin: 0 auto 16px;
+  background: url("../images/go-destek/cihazlar-sahne.jpg") center / contain no-repeat;
+}
+#body:not(.night) #NoMeshesPanel table { margin: 0 auto; }
+#body:not(.night) :is(#masthead,#page_leftbar,#logincell,#NoMeshesPanel) :focus-visible {
+  outline: 3px solid #0070eb; outline-offset: 2px;
+}
+#body.login:not(.night) {
+  background: white !important;
+  color: var(--go-ink);
+}
+#body.login:not(.night) #logincell :is(#loginpanel,#createpanel,#resetpanel,#tokenpanel,#resettokenpanel,#resetpasswordpanel,#checkemailpanel,#waitpushpanel) {
+  box-sizing: border-box;
+  width: min(100%, 410px); max-width: 100%; padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--go-line); border-radius: 12px;
+  background: #fff; color: var(--go-ink);
+  box-shadow: 0 8px 30px rgba(27,65,119,.06) !important;
+}
+#body.login:not(.night) #logincell :is(input[type=text], input[type=password], input[type=email]) {
+  font: 400 16px/1.4 var(--go-font);
+  min-height: 44px; max-width: 100%;
+  border: 1px solid #8498b5 !important; border-radius: 6px !important;
+  background: #fff !important; color: var(--go-ink);
+  padding: 8px 10px; box-sizing: border-box;
+}
+#body.login:not(.night) #logincell :is(input[type=submit],#loginButton) {
+  min-height: 42px; max-width: 100%; padding-inline: 16px; font: 600 15px/1.4 var(--go-font);
+  background: var(--go-blue) !important; color: white; border: 0; border-radius: 6px; cursor: pointer;
+}
+#body.login:not(.night) #logincell :is(input[type=submit],#loginButton):disabled {
+  background: #e6ebf1 !important; color: #52647a !important; cursor: default;
+}
+#body.login:not(.night) #logincell :is(#username,#password) { margin-block: 3px; }
+#body.login:not(.night) :is(#logincell,#welcomeText,#flink) a { color: #0052ad; }
+#body.login:not(.night) #container { width: min(100%, 1480px); min-width: 0; box-sizing: border-box; }
+#body.login:not(.night) #container #centralTable { table-layout: fixed; }
+#body.login:not(.night) #welcomeimage picture {
+  display: block; width: 100%; height: clamp(240px, 50vh, 540px);
+  background: url("../images/go-destek/giris-sahne.jpg") center / contain no-repeat;
+}
+#body.login:not(.night) #welcomeimage picture img { visibility: hidden; width: 1px; height: 1px; }
+#body.login:not(.night) #logincell > div[id$="panel"] { margin-inline: auto; }
+#body.login:not(.night):has(> #backgroundImage) {
+  min-height: 100vh; height: auto;
+  background: #fff;
+}
+#body.login:not(.night) > #backgroundImage {
+  background-image: url("../images/go-destek/giris-sahne.jpg") !important;
+  background-position: center !important; background-size: cover !important;
+  opacity: 1 !important; z-index: 0 !important; pointer-events: none;
+}
+#body.login:not(.night):has(> #backgroundImage)::before {
+  content: ""; display: block; height: 64px; border-bottom: 1px solid var(--go-line);
+  background: #fff url("../images/go-destek/uzemgo-logo.png") 28px center / 124px auto no-repeat;
+}
+#body.login:not(.night):has(> #backgroundImage) > #centralTable {
+  position: relative; width: 100%; min-width: 0; height: auto !important; min-height: calc(100vh - 70px);
+  border: 0; background: transparent; table-layout: fixed;
+}
+#body.login:not(.night):has(> #backgroundImage) #logincell {
+  width: auto; box-sizing: border-box; padding: 24px 4vw;
+}
+#body.login:not(.night):has(> #backgroundImage) #logincell > div[style*="text-shadow"] {
+  color: var(--go-ink) !important; text-shadow: none !important;
+  font: 650 clamp(24px,3.1vw,44px)/1.18 var(--go-font) !important; letter-spacing: -.035em;
+}
+#body.login:not(.night) #loginPicture { max-width: 100%; height: auto; }
+#body:not(.night) #topbar { background: #174572 !important; }
+#body:not(.night) :is(.topbar_td:hover,.topbar_td_selected,.style3x) { background-color: #0056d2 !important; }
+#body:not(.night) #footer { background: #183b61 !important; }
+#body.login:not(.night):has(> #backgroundImage) :is(#welcomeText,#flink) { color: #36516f !important; }
+@media (min-width: 901px) {
+  #body.login:not(.night) > #backgroundImage {
+    position: fixed !important; top: 65px; bottom: 0; left: 0; width: 51% !important; height: auto !important;
+  }
+  #body.login:not(.night):has(> #backgroundImage) > #centralTable { margin-left: 51%; width: 49%; }
+}
+@media (max-width: 900px) {
+  #body.login:not(.night) > #backgroundImage { display: none; }
+  #body.login:not(.night):has(> #backgroundImage)::before { background-position: center; }
+  #body.login:not(.night) #centralTable #logincell { padding-inline: 12px; }
+  #body.login:not(.night) #welcomeimage { display: none; }
+  #body.login:not(.night) #container #logincell { width: 100%; }
+}
+@media (max-width: 520px) {
+  #body.login:not(.night) #logincell :is(#loginpanel,#createpanel,#resetpanel,#tokenpanel,#resettokenpanel,#resetpasswordpanel,#checkemailpanel,#waitpushpanel) { padding: 12px; }
+  #body.login:not(.night) #logincell input { max-width: 100%; }
+  #body.login:not(.night) #loginuserpassdiv table { width: 100%; }
+}
