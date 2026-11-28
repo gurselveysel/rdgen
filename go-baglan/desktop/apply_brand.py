@@ -54,7 +54,8 @@ def install(root, platform):
             raise ValueError(f"Missing or ambiguous Turkish message: {key}")
 
     copies = {
-        "go-imza.png": ["flutter/assets/go-imza.png"],
+        "go-baglan-baslik.png": ["flutter/assets/go-baglan-baslik.png"],
+        "cihazlar-uygulama.png": ["flutter/assets/cihazlar-uygulama.png"],
         "destek-kucuk.png": ["flutter/assets/destek-kucuk.png"],
         "go-48.png": ["flutter/assets/icon.png"],
         "go-256.png": ["res/icon.png"],

@@ -9,24 +9,12 @@ class GoBaglanHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 2),
       child: Semantics(
-        label: 'GO Bağlan',
         header: true,
-        excludeSemantics: true,
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset('assets/go-imza.png', width: 46, height: 37),
-              const SizedBox(width: 9),
-              Text(
-                'Bağlan',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w700, letterSpacing: -0.8,
-                ),
-              ),
-            ],
-          ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(5),
+          child: Image.asset('assets/go-baglan-baslik.png',
+              width: 192, height: 52, fit: BoxFit.contain,
+              semanticLabel: 'GO Bağlan'),
         ),
       ),
     );
@@ -47,7 +35,10 @@ class GoBaglanRecentEmpty extends StatelessWidget {
             children: [
               if (constraints.maxHeight >= 156) ...[
                 Image.asset(
-                  'assets/destek-kucuk.png', width: 152, height: 100,
+                  Theme.of(context).brightness == Brightness.dark
+                      ? 'assets/destek-kucuk.png'
+                      : 'assets/cihazlar-uygulama.png',
+                  width: 180, height: 103,
                   fit: BoxFit.contain, excludeFromSemantics: true,
                 ),
                 const SizedBox(height: 10),
