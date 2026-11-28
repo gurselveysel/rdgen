@@ -175,3 +175,28 @@
   #body.login:not(.night) #logincell input { max-width: 100%; }
   #body.login:not(.night) #loginuserpassdiv table { width: 100%; }
 }
+/* The installed login template supplies its previous lockup as a single wide bitmap. */
+#body.login:not(.night):has(> #backgroundImage) #loginPicture { display: none; }
+#body.login:not(.night):has(> #backgroundImage) #logincell::before {
+  content: "GO Destek"; display: block; width: min(100%, 410px);
+  margin: 0 auto 14px; text-align: left; color: #163763;
+  font: 650 clamp(30px, 3vw, 48px)/1.08 var(--go-font); letter-spacing: -.045em;
+}
+#body.login:not(.night):has(> #backgroundImage) #loginpanel { text-align: left; padding: 0; border: 0; border-radius: 0; box-shadow: none !important; overflow: visible !important; }
+#body.login:not(.night):has(> #backgroundImage) #loginpanel::before {
+  content: "Hesabınızla giriş yapın."; display: block; margin: 0 0 20px;
+  font: 400 17px/1.5 var(--go-font); color: #52647b;
+}
+#body.login:not(.night):has(> #backgroundImage) #loginuserpassdiv :is(#username,#password,#loginButton) {
+  width: 100% !important; min-height: 46px; font-family: var(--go-font) !important;
+}
+#body.login:not(.night):has(> #backgroundImage) #loginuserpassdiv :is(#username,#password) {
+  padding-inline: 12px !important; background-color: white !important;
+}
+#body:not(.night) #masthead:has(> .title:empty):not(:has(> div:first-child:not(:empty)))::before {
+  content: "GO Destek"; float: left; margin-left: 158px; padding-left: 14px;
+  line-height: 65px; font: 650 22px/65px var(--go-font); letter-spacing: -.03em;
+}
+@media (max-width: 520px) {
+  #body.login:not(.night):has(> #backgroundImage) #logincell { padding-inline: 24px; }
+}
