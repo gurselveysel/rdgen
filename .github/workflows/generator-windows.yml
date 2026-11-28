@@ -73,6 +73,8 @@ jobs:
 
   build-for-windows-flutter:
     name: Build Windows
+    permissions:
+      contents: write
     needs: [build-RustDeskTempTopMostWindow, generate-bridge, setup]
     runs-on: ${{ matrix.job.os }}
     strategy:
@@ -784,6 +786,15 @@ jobs:
         continue-on-error: true
         run: |
           mv ./SignOutput/rustdesk.msi "./SignOutput/${{ env.filename }}.msi" || echo "rustdesk"
+
+      - name: Publish GO Baglan release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: go-baglan-${{ github.run_number }}
+          name: GO Baglan ${{ github.run_number }}
+          files: |
+            ./SignOutput/*.exe
+            ./SignOutput/*.msi
 
       - name: send file to rdgen server
         if: ${{ env.rdgen == 'true' }}
