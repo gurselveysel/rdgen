@@ -99,3 +99,4 @@ foreach ($t in $testler) {
 Log ("Kayit defteri: " + ((Get-ChildItem 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match 'Bag|rustdesk' -or (Get-ItemProperty $_.PSPath).DisplayName -match 'Bag' } | ForEach-Object { $q = Get-ItemProperty $_.PSPath; "$($_.PSChildName)=$($q.DisplayName) $($q.DisplayVersion) $($q.InstallLocation)" }) -join ' ; '))
 StopUi
 Log "=== bitti"
+# surum: go-baglan-5
