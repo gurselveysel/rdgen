@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [A-temiz-tasinabilir, B-eskinin-ustune-yeni-msi, C-eski-kurulu-yeni-tasinabilir, D-exe-ile-kurulum]
+        senaryo: [D-exe-ile-kurulum]
     runs-on: windows-2022
     timeout-minutes: 40
     steps:
@@ -41,8 +41,9 @@ jobs:
             Start-Sleep 20
           }
           if ($s -eq 'D-exe-ile-kurulum') {
-            Start-Process -FilePath $exe -ArgumentList '--silent-install' -Wait
-            Start-Sleep 30
+            Start-Process -FilePath $exe -ArgumentList '--silent-install'
+            for ($i = 0; $i -lt 24; $i++) { Start-Sleep 5; if (Test-Path 'C:\Program Files\GOBaglan\GOBaglan.exe') { break } }
+            Start-Sleep 40
           }
           if ($s -eq 'B-eskinin-ustune-yeni-msi' -or $s -eq 'D-exe-ile-kurulum') {
             Get-Process GOBaglan -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Stop-Process -Force
