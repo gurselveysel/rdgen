@@ -3,7 +3,7 @@ run-name: GO Baglan Windows dugme testi
 on:
   push:
     branches: ['design/go-baglan-uzemgo']
-    paths: ['go-baglan/ekran/dugme-testi.ps1']
+    paths: ['go-baglan/ekran/dugme-testi.ps1', 'go-baglan/ekran/surumler.env']
   workflow_dispatch:
 
 permissions:
@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        senaryo: [A-temiz-tasinabilir, B-eski-kurulu-yeni-tasinabilir, C-eskinin-ustune-yeni-msi]
+        senaryo: [A-temiz-tasinabilir, B-eskinin-ustune-yeni-msi, C-eski-kurulu-yeni-tasinabilir, D-exe-ile-kurulum]
     runs-on: windows-2022
     timeout-minutes: 40
     steps:
@@ -26,22 +26,29 @@ jobs:
         run: |
           $base = 'https://github.com/gurselveysel/rdgen/releases/download'
           New-Item -ItemType Directory -Force dl | Out-Null
-          Invoke-WebRequest "$base/go-baglan-4/GO-Baglan.exe" -OutFile dl\yeni.exe
-          Invoke-WebRequest "$base/go-baglan-4/GO-Baglan.msi" -OutFile dl\yeni.msi
+          Invoke-WebRequest "$base/go-baglan-5/GO-Baglan.exe" -OutFile dl\yeni.exe
+          Invoke-WebRequest "$base/go-baglan-5/GO-Baglan.msi" -OutFile dl\yeni.msi
           Invoke-WebRequest "$base/go-baglan-1/GO-Baglan.msi" -OutFile dl\eski.msi
           $s = '${{ matrix.senaryo }}'
           $exe = (Resolve-Path dl\yeni.exe).Path
-          if ($s -ne 'A-temiz-tasinabilir') {
+          if ($s -eq 'B-eskinin-ustune-yeni-msi' -or $s -eq 'C-eski-kurulu-yeni-tasinabilir') {
             Start-Process msiexec -ArgumentList '/i', (Resolve-Path dl\eski.msi).Path, '/qn', '/l*v', 'eski-kurulum.log' -Wait
             Start-Sleep 20
           }
-          if ($s -eq 'C-eskinin-ustune-yeni-msi') {
+          if ($s -eq 'B-eskinin-ustune-yeni-msi') {
             Get-Process GOBaglan -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Stop-Process -Force
             Start-Process msiexec -ArgumentList '/i', (Resolve-Path dl\yeni.msi).Path, '/qn', '/l*v', 'yeni-kurulum.log' -Wait
             Start-Sleep 20
+          }
+          if ($s -eq 'D-exe-ile-kurulum') {
+            Start-Process -FilePath $exe -ArgumentList '--silent-install' -Wait
+            Start-Sleep 30
+          }
+          if ($s -eq 'B-eskinin-ustune-yeni-msi' -or $s -eq 'D-exe-ile-kurulum') {
             Get-Process GOBaglan -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Stop-Process -Force
             $exe = (Get-ChildItem 'C:\Program Files' -Recurse -Depth 2 -Filter GOBaglan.exe -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
-            "kurulu exe: $exe sha256: $((Get-FileHash $exe).Hash)" | Out-File out-kurulu.txt
+            $kur = "kurulu exe: $exe sha256: $((Get-FileHash $exe).Hash)`r`n" + ((Get-ChildItem 'C:\Program Files' -Directory | Where-Object { $_.Name -match 'Bag' } | ForEach-Object { $_.FullName + ': ' + ((Get-ChildItem $_.FullName -Filter *.exe | ForEach-Object Name) -join ',') }) -join "`r`n")
+            $kur | Out-File out-kurulu.txt
           }
           .\go-baglan\ekran\dugme-testi.ps1 -Senaryo $s -Exe $exe -Out out
           if (Test-Path out-kurulu.txt) { Copy-Item out-kurulu.txt out\$s-kurulu.txt }
