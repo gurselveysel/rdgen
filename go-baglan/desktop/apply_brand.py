@@ -284,6 +284,24 @@ PEERS_EMPTY = (
 )
 
 
+TITLE_COMMON = [(
+    "String getWindowName({WindowType? overrideType}) {\n  final name = bind.mainGetAppNameSync();",
+    "String getWindowName({WindowType? overrideType}) {\n  const name = 'GO Bağlan';",
+)]
+
+TITLE_MOBILE = [(
+    "    return Text(bind.mainGetAppNameSync());\n  }\n}",
+    "    return const Text('GO Bağlan');\n  }\n}",
+)]
+
+
+def patch_plain(path, pairs):
+    text = path.read_text(encoding="utf-8")
+    for old, new in pairs:
+        text = replace_once(text, old, new, path.name)
+    path.write_text(text, encoding="utf-8")
+
+
 def patch_translations(lang, platform):
     text = lang.read_text(encoding="utf-8")
     messages = dict(COPY_TR)
@@ -307,6 +325,11 @@ def install(root, platform):
     else:
         patch(root / "flutter/lib/mobile/pages/connection_page.dart", MOBILE_CONNECTION)
     patch_translations(root / "src/lang/tr.rs", platform)
+    # Program adi her yerde "GOBaglan" (kurulum, servis, ayar klasoru);
+    # pencere ve ust cubuk basliginda gorunen ad "GO Bağlan".
+    patch_plain(root / "flutter/lib/common.dart", TITLE_COMMON)
+    if platform == "android":
+        patch_plain(root / "flutter/lib/mobile/pages/home_page.dart", TITLE_MOBILE)
 
     copies = {
         "go-baglan-baslik.png": ["flutter/assets/go-baglan-baslik.png"],

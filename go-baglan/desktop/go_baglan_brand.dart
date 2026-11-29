@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
+import 'package:flutter_hbb/models/peer_tab_model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/server_model.dart';
 import 'package:get/get.dart';
@@ -370,17 +371,28 @@ class GoDesktopShell extends StatelessWidget {
             ),
           ),
         ).paddingOnly(bottom: 14);
-    return Container(
-      width: 64,
-      color: bg,
-      padding: const EdgeInsets.only(top: 20, bottom: 16),
-      child: Column(children: [
-        item(Icons.home_outlined, 'Ana sayfa', () {}, selected: true),
-        item(Icons.devices_outlined, 'Son bağlantılar', () => onPeerTab(0)),
-        item(Icons.star_border, 'Favoriler', () => onPeerTab(1)),
-        const Spacer(),
-        item(Icons.settings_outlined, translate('Settings'), onSettings),
-      ]),
+    return ChangeNotifierProvider.value(
+      value: gFFI.peerTabModel,
+      child: Consumer<PeerTabModel>(builder: (context, tabs, _) {
+        final current = tabs.currentTab;
+        return Container(
+          width: 64,
+          color: bg,
+          padding: const EdgeInsets.only(top: 20, bottom: 16),
+          child: Column(children: [
+            item(Icons.home_outlined, 'Ana sayfa · Son bağlantılar',
+                () => onPeerTab(0),
+                selected: current == 0),
+            item(Icons.devices_outlined, 'Yerel ağdaki cihazlar',
+                () => onPeerTab(2),
+                selected: current == 2),
+            item(Icons.star_border, 'Favoriler', () => onPeerTab(1),
+                selected: current == 1),
+            const Spacer(),
+            item(Icons.settings_outlined, translate('Settings'), onSettings),
+          ]),
+        );
+      }),
     );
   }
 
