@@ -13,6 +13,9 @@ dokun 03-parola-kopyala 949 1230
 dokun 04-mesajlas 404 2262
 dokun 05-ekrani-paylas 674 2262
 dokun 06-ayarlar 944 2262
-ac; adb shell input tap 360 1718; sleep 2; adb shell input text 123456789; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 2; shot 07-kimlik-yazildi
-adb shell input tap 540 1931; sleep 8; shot 08-baglan
+# Baglan dugmesi: klavye kapaninca sayfa kaydigi icin konumu ekran goruntusunden okunur
+ac; adb shell input tap 360 1718; sleep 2; adb shell input text 123456789; sleep 1; adb shell input keyevent KEYCODE_BACK; sleep 3; shot 07-kimlik-yazildi
+adb shell input tap 540 1548; sleep 10; shot 08-baglan-dugmesi
+adb shell input keyevent KEYCODE_BACK; sleep 3; shot 09-geri
+ac; adb shell input tap 360 1718; sleep 2; adb shell input text 123456789; sleep 1; adb shell input keyevent 66; sleep 10; shot 10-baglan-enter
 echo bitti >> out/android-dokunuslar.txt
