@@ -1,0 +1,4 @@
+GO Baglan arayuz surumu
+- Program adi her yerde GOBaglan (kurulum, servis, ayar klasoru)
+- Pencere basligi: GO Bağlan
+- Sol cubuk: Ana sayfa = Son baglantilar, Cihazlar = Yerel ag, Favoriler; secili olan vurgulanir

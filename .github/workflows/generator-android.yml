@@ -664,6 +664,21 @@ jobs:
           sed -i '/ic_launcher_background/d' ./flutter/android/app/src/main/res/values/colors.xml
       ##########################################################
 
+      - name: Check out GO Bağlan visual assets
+        if: env.appname == 'GOBaglan' || env.appname == 'GO Baglan' || env.appname == 'GO-Baglan' || env.appname == 'GOBağlan' || env.appname == 'GO Bağlan' || env.appname == 'GO-Bağlan'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.sha }}
+          path: go-brand-source
+          sparse-checkout: go-baglan
+          persist-credentials: false
+
+      - name: Apply GO Bağlan Android identity
+        if: env.appname == 'GOBaglan' || env.appname == 'GO Baglan' || env.appname == 'GO-Baglan' || env.appname == 'GOBağlan' || env.appname == 'GO Bağlan' || env.appname == 'GO-Bağlan'
+        shell: bash
+        run: python3 go-brand-source/go-baglan/desktop/apply_brand.py android
+
       - name: Build rustdesk lib
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
